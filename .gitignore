@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Scratch & output build previews if generated locally
+portfolio-preview.html

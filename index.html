@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pravin Kumar Mahato — Product &amp; UX</title>
+<meta name="description" content="Portfolio of Pravin Kumar Mahato: a quick-commerce product case study with clickable prototypes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F7F5EE; --surface:#FFFFFF; --ink:#141310; --muted:#5F5B52; --line:#E3DFD2; --chip:#EEEADD;
+  --peach:#FFC9A3; --peri:#CBD2F4; --sun:#F6C523; --violet:#3A34D9; --violet-ink:#F6C523;
+  --zepto:#5B36B5; --zepto-soft:#EFEAFB; --orange:#E8742A; --ok:#1B7F55; --bad:#B93A0B;
+  --f-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#151410; --surface:#1F1D18; --ink:#F3EFE3; --muted:#A8A295; --line:#332F27; --chip:#26241E;
+    --peach:#5B3A26; --peri:#2C3157; --sun:#E7B717; --violet:#2B2790; --violet-ink:#F6C523;
+    --zepto-soft:#2A2340;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#151410; --surface:#1F1D18; --ink:#F3EFE3; --muted:#A8A295; --line:#332F27; --chip:#26241E;
+  --peach:#5B3A26; --peri:#2C3157; --sun:#E7B717; --violet:#2B2790; --violet-ink:#F6C523;
+  --zepto-soft:#2A2340;
+}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+html,body{min-height:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+:root[data-theme="dark"] :focus-visible{outline-color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:var(--sun)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- nav ---------- */
+.nav-wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:16px 20px 0}
+.nav{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 18px 14px 20px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font:800 1.15rem var(--f-display);letter-spacing:-.03em;color:#141310;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.brand b{display:block;font:700 1.35rem/1.1 var(--f-display);letter-spacing:-.03em}
+.brand small{display:block;color:var(--muted);font-size:.98rem}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-right a.link{padding:10px 14px;text-decoration:none;font-weight:500;border-radius:10px}
+.nav-right a.link:hover{background:var(--chip)}
+.icon-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
+.icon-btn:hover{background:var(--chip)}
+.icon-btn svg{width:26px;height:26px}
+.btn-soft{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:var(--chip);text-decoration:none;font:600 1.1rem var(--f-display);letter-spacing:-.02em}
+.btn-soft:hover{background:var(--line)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 1.2rem var(--f-display);letter-spacing:-.02em;border:2px solid var(--ink);cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--chip)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- hero ---------- */
+.hero{max-width:1100px;margin:0 auto;padding:36px 24px 0;text-align:center}
+.tile{width:min(280px,64vw);height:190px;margin:0 auto 40px;border-radius:30px;background:var(--peach);position:relative;overflow:hidden;display:grid;place-items:center}
+.mini{width:206px;background:#fff;color:#1c1a24;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(60,30,0,.18);font-size:13px;text-align:left}
+.mini .r{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#F1F0F6;border-radius:10px;font-weight:600}
+.mini .r+.r{margin-top:6px}
+.mini .s{background:#F4EFFF;border:1px dashed #C9B8F2}
+.mini small{display:block;font-weight:400;color:#6B6778;font-size:11px}
+.add{position:relative;display:grid;place-items:center;min-width:46px;height:26px;border-radius:8px;background:#5B36B5;color:#fff;font-weight:700;font-size:11px;animation:press 5.5s infinite}
+.add span{grid-area:1/1}
+.add .a2{opacity:0;animation:added 5.5s infinite}
+.add .a1{animation:unadded 5.5s infinite}
+.cursor{position:absolute;right:-6px;bottom:-14px;width:26px;height:26px;animation:cur 5.5s infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));pointer-events:none}
+@keyframes cur{0%,12%{transform:translate(70px,54px);opacity:0}22%{opacity:1}42%,58%{transform:translate(0,0);opacity:1}80%,100%{transform:translate(0,0);opacity:0}}
+@keyframes press{0%,40%{transform:scale(1)}44%{transform:scale(.9)}50%,100%{transform:scale(1)}}
+@keyframes added{0%,43%{opacity:0}46%,84%{opacity:1}90%,100%{opacity:0}}
+@keyframes unadded{0%,43%{opacity:1}46%,84%{opacity:0}90%,100%{opacity:1}}
+.hero h1{font-size:clamp(1.85rem,8.2vw,6.9rem);line-height:.96;letter-spacing:-.05em;margin:0 auto}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.09s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.18s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p.sub{max-width:44rem;margin:34px auto 0;font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.5;color:var(--muted)}
+.strip{max-width:1200px;margin:88px auto 96px;padding:0 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 3rem;font:700 clamp(1.35rem,2.7vw,2.2rem) var(--f-display);letter-spacing:-.04em;color:var(--muted);opacity:.7}
+
+/* ---------- projects ---------- */
+.project{max-width:1440px;margin:0 auto 110px}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.panel{height:clamp(430px,40vw,590px);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(36px,8%,72px);container-type:inline-size;background:var(--peach)}
+.project.peri .panel{background:var(--peri)}
+.meta{max-width:1240px;margin:56px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:48px}
+.meta h3{font-size:clamp(1.5rem,2.4vw,1.95rem);letter-spacing:-.03em}
+.meta .role{color:var(--muted);font:500 clamp(1.25rem,2vw,1.7rem)/1.3 var(--f-display);letter-spacing:-.02em;margin-top:6px}
+.badge{width:66px;height:66px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 1.7rem var(--f-display);margin-top:26px}
+.meta h2{font-size:clamp(2.1rem,4.4vw,3.5rem);letter-spacing:-.045em;max-width:20ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.tags span{border:1px solid var(--line);padding:9px 18px;border-radius:8px;font-size:1.05rem;color:var(--muted)}
+.meta .desc{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5;color:var(--muted);max-width:40rem;margin-bottom:30px}
+.meta .credit{margin-top:22px;font-size:.98rem;color:var(--muted)}
+
+/* ---------- phone mock (em-based so it scales in panels) ---------- */
+.phone{width:21.4em;font-size:14px;background:#fff;color:#1c1a24;border-radius:2.7em;border:.62em solid #1E1C26;padding:1.5em 1.05em 1.2em;position:relative;font-family:var(--f-body);flex:none;line-height:1.35;text-align:left}
+.phone::before{content:"";position:absolute;top:.55em;left:50%;width:6.4em;height:.7em;border-radius:1em;background:#1E1C26;transform:translateX(-50%)}
+.panel .phone{font-size:min(14px,3.74cqw)}
+.panel .phone.tall{height:48em}
+.ph-title{font-weight:700;font-size:1.06em;margin:.5em 0 .8em;font-family:var(--f-display);letter-spacing:-.02em}
+.ph-row{display:flex;justify-content:space-between;align-items:center;gap:.6em;background:#F1F0F6;border-radius:.9em;padding:.8em .95em;margin-bottom:.5em;font-weight:600}
+.ph-row .why{display:block;font-weight:400;color:#6B6778;font-size:.86em}
+.ph-row .pr{font-weight:700;white-space:nowrap}
+.ph-bundle{background:#F6F2FF;border:1px solid #E1D7F7;border-radius:1.1em;padding:.85em .8em .7em;margin:.85em 0 .3em}
+.ph-bundle h4{font:700 1em var(--f-display);letter-spacing:-.02em;margin:0}
+.ph-bundle .sm{color:#6B6778;font-size:.86em;margin:.15em 0 .7em}
+.ph-bundle .ph-row{background:#fff;margin-bottom:.4em}
+.ph-row .rt{display:flex;align-items:center;gap:.6em;flex:none}
+.ph-bundle .ph-row .pr{font-weight:600;font-size:.92em;color:#4b475a}
+.ph-btn{border:0;background:#5B36B5;color:#fff;font:700 .82em var(--f-body);letter-spacing:.02em;border-radius:.6em;padding:.55em .9em;cursor:pointer;min-width:4.4em;min-height:2em}
+.ph-btn[aria-pressed="true"]{background:#E2D9F6;color:#3B2278}
+.ph-btn.big{display:block;width:100%;font-size:1em;padding:1em;border-radius:.95em}
+.ph-btn.line{background:transparent;color:#3B2278;border:1.5px solid #C9B8F2}
+.ph-foot{margin-top:auto}
+.ph-sub{display:flex;justify-content:space-between;align-items:baseline;margin:.9em .2em .7em;color:#6B6778}
+.ph-sub b{color:#1c1a24;font-size:1.25em;font-family:var(--f-display)}
+.ph-inc{margin:-.4em .2em .7em;color:#1B7F55;font-size:.86em;font-weight:600;min-height:1.2em}
+.ph-link{background:none;border:0;color:#5B36B5;font:600 .86em var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:.4em .2em}
+.ph-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.2em}
+.slot{display:flex;gap:.7em;align-items:flex-start;width:100%;text-align:left;background:#F1F0F6;border:1.5px solid transparent;border-radius:.95em;padding:.85em .9em;margin-bottom:.5em;cursor:pointer;font:inherit;color:inherit}
+.slot[aria-checked="true"]{border-color:#5B36B5;background:#F6F2FF}
+.slot .dot{width:1.1em;height:1.1em;border-radius:50%;border:2px solid #A9A4B8;margin-top:.15em;flex:none}
+.slot[aria-checked="true"] .dot{border:.36em solid #5B36B5}
+.slot b{display:block}
+.slot small{color:#6B6778}
+.slot .save{margin-left:auto;background:#DDF3E8;color:#1B7F55;font-weight:700;font-size:.82em;padding:.2em .6em;border-radius:.5em;white-space:nowrap}
+.sumline{display:flex;justify-content:space-between;margin:.25em .2em;color:#4b475a}
+.sumline.tot{color:#1c1a24;font-weight:700;border-top:1px solid #E5E2EE;padding-top:.6em;margin-top:.5em}
+.sumline .g{color:#1B7F55;font-weight:600}
+.formula{width:21.4em;background:#fff;color:#1c1a24;border-radius:1.3em;padding:1.5em 1.4em;font-size:14px;font-family:var(--f-body);box-shadow:0 12px 34px rgba(0,0,0,.12);flex:none}
+.panel .formula{font-size:min(14px,3.74cqw)}
+.formula h4{font:800 1.4em var(--f-display);letter-spacing:-.03em;margin-bottom:.9em}
+.formula div{display:flex;gap:.7em;padding:.5em 0;border-bottom:1px solid #EEEAF6;font-weight:500}
+.formula div b{width:1em;color:#5B36B5}
+.formula div.m b{color:#B93A0B}
+.formula p{margin-top:1em;font-weight:700;color:#3B2278}
+.formula .v{margin-left:auto;font-weight:700}
+.formula.dark{background:#141310;color:#fff}
+.formula.dark h4{color:#fff}
+.formula.dark p{color:#F6C523;font:700 1.15em var(--f-display);margin-top:.4em}
+.formula.dark small{display:block;margin-top:.8em;color:#CFCADB;font-size:.92em;line-height:1.45}
+.formula .big{display:block;padding:0;border:0;font:800 4em/1 var(--f-display);letter-spacing:-.06em;margin:.15em 0 .1em}
+.formula .big.pos{color:#8BE2B4}
+.formula .big.neg{color:#FF9A6B}
+
+.project.peri .panel{height:clamp(330px,25vw,370px);padding-top:clamp(28px,6%,48px)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--sun);color:#141310;position:relative;overflow:hidden;min-height:400px}
+.contact-in{max-width:1300px;margin:0 auto;padding:70px 32px 0;display:grid;grid-template-columns:1fr minmax(240px,1.05fr) 1fr;gap:24px;align-items:center;min-height:400px}
+.contact h2{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-.05em}
+.contact p{font:500 1.5rem/1.35 var(--f-display);letter-spacing:-.02em;margin-top:14px;max-width:20ch}
+.contact .mail{display:block;width:fit-content;margin-top:12px;font:500 clamp(1.2rem,2.2vw,1.85rem) var(--f-display);letter-spacing:-.02em;text-decoration-thickness:2px;text-underline-offset:4px}
+.contact-in>div:first-child{padding-bottom:40px}
+.bubble{align-self:end;justify-self:center;width:100%;max-width:400px;height:340px;background:#111;border-radius:200px 200px 0 0;display:grid;place-items:center;padding-bottom:30px}
+.bubble span{font:800 clamp(4rem,9vw,7rem) var(--f-display);letter-spacing:-.06em;color:var(--sun)}
+.bubble span::after{content:"";display:inline-block;width:.09em;height:.72em;background:var(--sun);margin-left:.08em;vertical-align:-.02em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.circles{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap}
+.circles a{width:clamp(72px,8vw,100px);aspect-ratio:1;border-radius:50%;background:#111;color:var(--sun);display:grid;place-items:center;transition:transform .2s}
+.circles a:hover{transform:scale(1.06)}
+.circles svg{width:42%;height:42%;stroke-width:1.8}
+.circles a:focus-visible{outline-color:#111;outline-offset:4px}
+.contact .btn{background:#111;color:var(--sun);border-color:#111}
+.foot{background:var(--violet);color:var(--violet-ink);text-align:center;padding:26px 20px;font:700 clamp(1rem,2.2vw,1.6rem) var(--f-display);letter-spacing:-.02em}
+.foot small{font:500 .9rem var(--f-body);display:block;opacity:.85;margin-top:4px}
+
+/* ---------- case study ---------- */
+.case{max-width:1120px;margin:0 auto;padding:44px 24px 130px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-weight:500;padding:8px 0}
+.back:hover{color:var(--ink)}
+.case-head{padding:36px 0 0}
+.case-head h1{font-size:clamp(3.4rem,11vw,8.4rem);letter-spacing:-.06em;line-height:.9}
+.case-head .lede{font:500 clamp(1.4rem,3vw,2.3rem)/1.2 var(--f-display);letter-spacing:-.03em;color:var(--muted);margin-top:22px;max-width:26ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.facts div{padding:18px 20px 18px 0}
+.facts dt{color:var(--muted);font-size:.95rem}
+.facts dd{margin:2px 0 0;font-weight:600}
+.notice{margin-top:26px;padding:16px 20px;border-radius:14px;background:var(--chip);color:var(--muted);font-size:1rem;max-width:52rem}
+.cs{margin-top:120px}
+.cs>h2{font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.045em;max-width:24ch}
+.cs .lead{font-size:1.3rem;color:var(--muted);max-width:40rem;margin-top:18px;line-height:1.5}
+.cs .body{margin-top:38px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:26px 22px 26px 0}
+.stats div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats b{display:block;white-space:nowrap;font:800 clamp(2rem,3.3vw,2.7rem)/1 var(--f-display);letter-spacing:-.05em}
+.stats span{display:block;color:var(--muted);margin-top:8px;font-size:.98rem}
+.stats.small b{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+@media (max-width:640px){.stats div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 48px}
+.cols h3{font-size:1.45rem;letter-spacing:-.03em;margin-bottom:10px}
+.cols p,.cols li{color:var(--muted)}
+.cols ul{margin:0;padding-left:1.1rem}
+.cols li{margin:.35rem 0}
+.cols .callout,.callout{color:var(--ink);border-left:5px solid var(--zepto);padding:6px 0 6px 24px;font:600 clamp(1.4rem,2.6vw,2rem)/1.2 var(--f-display);letter-spacing:-.03em;max-width:30ch}
+.callout small{display:block;margin-top:10px;font:400 1rem var(--f-body);color:var(--muted);letter-spacing:0}
+.frame{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.frame article{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface)}
+.frame article.win{background:var(--zepto);color:#fff;border-color:var(--zepto)}
+.frame article.win p,.frame article.win h3{color:#fff}
+.frame h3{font-size:1.1rem;letter-spacing:-.02em;font-family:var(--f-body);font-weight:700;margin-bottom:8px;color:var(--muted)}
+.frame p{font:600 1.15rem/1.35 var(--f-display);letter-spacing:-.02em}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:j}
+.journey li{position:relative;padding:22px 14px 0 0;border-top:3px solid var(--line);counter-increment:j}
+.journey li::before{content:counter(j);position:absolute;top:-15px;left:0;width:27px;height:27px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:700 .82rem var(--f-body);color:var(--muted)}
+.journey li b{display:block;font:700 1.15rem var(--f-display);letter-spacing:-.02em}
+.journey li span{display:block;color:var(--muted);font-size:.95rem}
+.journey li em{display:inline-block;margin-top:8px;font-style:normal;font-size:.85rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.journey li.crit{border-top-color:var(--zepto)}
+.journey li.crit::before{background:var(--zepto);border-color:var(--zepto);color:#fff}
+.journey li.crit em{background:var(--zepto);color:#fff}
+@media (max-width:820px){.journey{grid-template-columns:1fr 1fr;row-gap:40px}}
+.pill-note{margin-top:34px;font:600 1.25rem/1.3 var(--f-display);letter-spacing:-.02em}
+.pill-note span{color:var(--zepto)}
+:root[data-theme="dark"] .pill-note span{color:#B9A2F5}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.people article{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--surface)}
+.people h3{font-size:1.3rem;letter-spacing:-.03em}
+.people .who{color:var(--muted);font-size:.95rem;margin:2px 0 12px}
+.people p{font-size:.98rem;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.tbl table{width:100%;border-collapse:collapse;min-width:640px;font-size:1rem}
+.tbl th,.tbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl thead th{font:700 .95rem var(--f-body);color:var(--muted);background:var(--chip)}
+.tbl tbody th{font-weight:700;white-space:nowrap}
+.tbl td{color:var(--muted)}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:.88rem;background:var(--chip);color:var(--ink)}
+.chip.mvp{background:var(--zepto);color:#fff}
+.chip.pilot{background:#FFD9BF;color:#7A3204}
+.chip.p2{background:#DDE3FB;color:#26308A}
+.chip.en{background:#D9F0E4;color:#175E40}
+.foot-note{margin-top:14px;color:var(--muted);font-size:.92rem}
+.proto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.proto .rules{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 56px;margin-top:20px}
+.proto .rules h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:14px}
+.proto .rules ul{padding-left:1.1rem;margin:0;color:var(--muted)}
+.proto .rules li{margin:.45rem 0}
+.proto .flow{margin-top:22px;font:600 1.1rem var(--f-display);letter-spacing:-.02em}
+.stage{background:var(--peach);border-radius:28px;padding:34px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.stage .cap{font:600 1rem var(--f-body);color:#141310;text-align:center;max-width:24em;min-height:3em}
+.stage .phone{flex:1 1 auto;width:min(21.4em,100%);min-height:38em;display:flex;flex-direction:column}
+.stage.peri{background:var(--peri)}
+.tiny-btn{background:rgba(255,255,255,.7);color:#141310;border:0;padding:8px 14px;border-radius:99px;font:600 .9rem var(--f-body);cursor:pointer}
+.tiny-btn:hover{background:#fff}
+@media (max-width:760px){.proto{grid-template-columns:minmax(0,1fr)}.stage{padding:26px 14px 22px}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.metric{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--surface)}
+.metric h3{font:700 .95rem var(--f-body);letter-spacing:0;color:var(--muted);margin-bottom:6px}
+.metric p{font:700 1.3rem/1.25 var(--f-display);letter-spacing:-.025em}
+.metric small{display:block;margin-top:8px;color:var(--muted);font-size:.95rem}
+.metric.g{border-style:dashed}
+.exp{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.exp article{background:var(--chip);border-radius:18px;padding:24px}
+.exp h3{font-size:1.3rem;letter-spacing:-.03em;margin-bottom:10px}
+.exp p{color:var(--muted);margin-top:6px}
+.exp p b{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:32px;align-items:start}
+.calc fieldset{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--surface);margin:0;min-width:0}
+.calc legend{padding:0 8px;font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;border-radius:99px;font:600 .95rem var(--f-body);cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px;align-items:center;margin:14px 0}
+.rng label{font-weight:500;grid-column:1}
+.rng output{grid-column:2;grid-row:1;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rng input{grid-column:1/-1;width:100%;accent-color:var(--zepto)}
+.rng.minus label::before{content:"− ";color:var(--bad);font-weight:700}
+.rng.plus label::before{content:"+ ";color:var(--ok);font-weight:700}
+.result{position:sticky;top:120px;border-radius:22px;padding:28px;background:var(--ink);color:var(--bg)}
+.result .big{font:800 clamp(3rem,6vw,4.6rem)/1 var(--f-display);letter-spacing:-.06em}
+.result .big.neg{color:#FF9A6B}
+.result .big.pos{color:#8BE2B4}
+.result p{margin-top:12px;opacity:.9}
+.result b.v{display:block;font:700 1.35rem var(--f-display);letter-spacing:-.02em;margin-top:18px}
+:root[data-theme="dark"] .result{background:#F3EFE3;color:#141310}
+:root[data-theme="dark"] .result .big.neg{color:#B93A0B}
+:root[data-theme="dark"] .result .big.pos{color:#1B7F55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .result{background:#F3EFE3;color:#141310}:root:not([data-theme="light"]) .result .big.neg{color:#B93A0B}:root:not([data-theme="light"]) .result .big.pos{color:#1B7F55}}
+@media (max-width:860px){.calc{grid-template-columns:1fr}.result{position:static}}
+.phases{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.phases li{border-top:6px solid var(--zepto);padding-top:16px}
+.phases li:nth-child(2){border-color:#7A55D0}.phases li:nth-child(3){border-color:#9A7BE0}.phases li:nth-child(4){border-color:#B9A2F0}.phases li:nth-child(5){border-color:var(--line)}
+.phases h3{font-size:1.25rem;letter-spacing:-.03em}
+.phases .t{color:var(--muted);font-size:.95rem;margin:2px 0 10px}
+.phases p{font-size:.95rem;color:var(--muted)}
+.phases p+p{margin-top:10px}
+.phases p b{display:block;color:var(--ink);font-size:.95rem}
+@media (max-width:980px){.phases{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.phases{grid-template-columns:1fr}}
+.deck{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px}
+.deck-main{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.deck-main img{width:100%;height:100%;object-fit:contain}
+.deck-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 4px 8px}
+.deck-bar strong{font-family:var(--f-display);letter-spacing:-.02em}
+.deck-bar span{color:var(--muted);font-variant-numeric:tabular-nums}
+.deck-bar .arrows{display:flex;gap:8px}
+.deck-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.deck-bar button:hover{background:var(--chip)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;scroll-snap-type:x proximity}
+.thumbs button{flex:none;width:132px;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#111;opacity:.65;scroll-snap-align:center}
+.thumbs button[aria-current="true"]{border-color:var(--zepto);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thesis{margin-top:130px;background:#1F1D26;color:#fff;border-radius:32px;padding:clamp(32px,6vw,72px)}
+.thesis h2{font-size:clamp(2rem,5vw,4.2rem);letter-spacing:-.05em;max-width:18ch;color:#fff}
+.thesis p{color:#CFCADB;font-size:1.3rem;max-width:40rem;margin-top:22px;line-height:1.5}
+.thesis .two{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.thesis .two span{padding:12px 20px;border-radius:99px;font:700 1.05rem var(--f-display);background:#332F44;color:#F6C523}
+.thesis .two span.g{color:#fff;background:transparent;border:1px solid #514B66}
+
+@media (max-width:820px){
+  .meta{grid-template-columns:1fr;gap:26px}
+  .brand small{display:none}
+  .brand b{font-size:1rem;white-space:nowrap}
+  .nav-right .icon-btn{display:none}
+  .btn-soft{padding:10px 14px;font-size:1rem}
+  .avatar{width:44px;height:44px;font-size:1rem}
+  .nav{padding:10px 12px}
+  .nav-right a.link{display:none}
+  .contact-in{grid-template-columns:1fr;padding-top:52px}
+  .circles{justify-content:flex-start}
+  .bubble{height:230px;max-width:280px;grid-row:3}
+  .panels{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .panel{scroll-snap-align:center;height:470px}
+  .project.peri .panel{height:340px}
+  .cs{margin-top:88px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cursor{opacity:0}
+  .bubble span::after{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#/" aria-label="Home">
+      <span class="avatar" aria-hidden="true">PM</span>
+      <span><b data-name>Pravin Kumar Mahato</b><small>Product &amp; UX</small></span>
+    </a>
+    <div class="nav-right">
+      <a class="link" href="#work">Work</a>
+      <a class="icon-btn" data-link="linkedin" aria-label="LinkedIn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a class="icon-btn" data-link="github" aria-label="GitHub" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a class="btn-soft" id="navCta" href="#contact"><span>Contact</span></a>
+    </div>
+  </nav>
+</header>
+
+<!-- =========================== HOME =========================== -->
+<main id="main">
+<div id="home">
+  <section class="hero" aria-labelledby="h1">
+    <div class="tile" aria-hidden="true">
+      <div class="mini">
+        <div class="r"><span>Milk 1L</span><b>₹64</b></div>
+        <div class="r s"><span>Bananas · 6<small>Pairs with milk</small></span>
+          <span class="add"><span class="a1">ADD</span><span class="a2">✓</span>
+            <svg class="cursor" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#E8742A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+    <h1 id="h1"><span class="ln"><span>I turn messy product</span></span><span class="ln"><span>problems into flows</span></span><span class="ln"><span>people finish.</span></span></h1>
+    <p class="sub">I work on product thinking and interface design, and I'm looking for a product or design internship. Right now: a quick-commerce case study on unit economics, with prototypes you can click.</p>
+  </section>
+
+  <div class="strip" aria-label="What I work on">
+    <span>User flows</span><span>Prototyping</span><span>Unit economics</span><span>Experiment design</span><span>Design systems</span><span>AI in the workflow</span>
+  </div>
+
+  <section id="work" aria-label="Work">
+    <!-- Project 1: Profit+ -->
+    <article class="project">
+      <div class="panels">
+        <div class="panel" aria-hidden="true">
+          <div class="phone tall">
+            <div class="ph-title">Your cart</div>
+            <div class="ph-row"><span>Milk 1L</span><span class="pr">₹64</span></div>
+            <div class="ph-row"><span>Bread</span><span class="pr">₹42</span></div>
+            <div class="ph-row"><span>Eggs · 6</span><span class="pr">₹58</span></div>
+            <div class="ph-bundle">
+              <h4>Complete your breakfast</h4><div class="sm">Optional · pairs with your cart</div>
+              <div class="ph-row"><span>Bananas · 6<span class="why">Pairs with milk</span></span><span class="rt"><span class="pr">₹52</span><span class="ph-btn">ADD</span></span></div>
+              <div class="ph-row"><span>Salted butter<span class="why">Pairs with bread</span></span><span class="rt"><span class="pr">₹56</span><span class="ph-btn">ADD</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="phone tall">
+            <div class="ph-title">How fast do you need it?</div>
+            <div class="slot" aria-checked="true"><span class="dot"></span><span><b>ASAP</b><small>About 10 min · always available</small></span></div>
+            <div class="slot"><span class="dot"></span><span><b>Schedule &amp; Save</b><small>Tomorrow · 7–8 PM</small></span><span class="save">Save ₹15</span></div>
+            <div class="slot"><span class="dot"></span><span><b>Schedule</b><small>Tomorrow · 9–10 PM</small></span></div>
+            <div class="sumline"><span>Items</span><span>₹164</span></div>
+            <div class="sumline"><span>Scheduled saving</span><span class="g">−₹15</span></div>
+            <div class="sumline tot"><span>Total</span><span>₹149</span></div>
+          </div>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="formula">
+            <h4>Contribution / order</h4>
+            <div><b>+</b>Incremental gross margin</div>
+            <div><b>+</b>Fees / monetisation</div>
+            <div class="m"><b>−</b>Delivery cost</div>
+            <div class="m"><b>−</b>Picking / packing</div>
+            <div class="m"><b>−</b>Packaging / payment</div>
+            <div class="m"><b>−</b>Refund / support</div>
+            <div class="m"><b>−</b>Incentive / discount</div>
+            <p>Launch only if positive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="meta">
+        <div>
+          <h3>Independent case study</h3>
+          <p class="role">Product &amp; UX</p>
+          <div class="badge" aria-hidden="true">₹</div>
+        </div>
+        <div>
+          <h2>Profit+: quick&#8209;commerce orders that pay for themselves</h2>
+          <div class="tags"><span>Research plan</span><span>Prototyping</span><span>Metrics</span><span>Unit economics</span></div>
+          <p class="desc">Smart Bundles help people finish their basket. Scheduled Delivery trades flexibility for a small saving. Both are judged on profit per order, with speed, trust and conversion as hard limits.</p>
+          <div class="btns">
+            <a class="btn" href="#/zepto">Read case study</a>
+            <a class="btn ghost" href="#/zepto/prototype">Try the prototypes</a>
+          </div>
+          <p class="credit">Not an official Zepto product. Public facts plus labelled hypotheses.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2: Breakeven -->
+    <article class="project peri">
+      <div class="panels">
+        <div class="panel" aria-hidden="true">
+          <div class="formula">
+            <h4>Inputs, ₹ per order</h4>
+            <div><b>+</b>Incremental margin<span class="v">₹12</span></div>
+            <div><b>+</b>Fees / monetisation<span class="v">₹1</span></div>
+            <div class="m"><b>−</b>Delivery cost<span class="v">₹3</span></div>
+            <div class="m"><b>−</b>Picking / packing<span class="v">₹3</span></div>
+            <div class="m"><b>−</b>Packaging / payment<span class="v">₹1</span></div>
+            <div class="m"><b>−</b>Refund / support<span class="v">₹1</span></div>
+            <p>Base scenario</p>
+          </div>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="formula dark">
+            <h4>Contribution per order</h4>
+            <div class="big pos">+₹5</div>
+            <p>Launch candidate</p>
+            <small>Earns ₹13, costs ₹8 to fulfil. Next: check delivery time, conversion and refunds in the test.</small>
+          </div>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="formula dark">
+            <h4>Contribution per order</h4>
+            <div class="big neg">−₹6</div>
+            <p>Do not launch</p>
+            <small>A bigger basket that loses money on every order is not a win.</small>
+          </div>
+        </div>
+      </div>
+      <div class="meta">
+        <div>
+          <h3>Interactive tool</h3>
+          <p class="role">Product &amp; UX</p>
+          <div class="badge" aria-hidden="true">B</div>
+        </div>
+        <div>
+          <h2>Breakeven: does this feature pay for itself?</h2>
+          <div class="tags"><span>Decision model</span><span>Unit economics</span><span>Interaction design</span><span>Prototyping</span></div>
+          <p class="desc">A small calculator that turns "will a bigger basket help?" into a yes or no. Seven sliders, four scenarios, one verdict: launch only if contribution per order is positive.</p>
+          <div class="btns">
+            <a class="btn" href="#/zepto/economics">Try Breakeven</a>
+          </div>
+          <p class="credit">Rupee values are illustrative, not Zepto data.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="contact-in">
+      <div>
+        <h2>Say hello.</h2>
+        <p>Hiring for a product or design internship? Let's talk.</p>
+        <a class="mail" data-link="email" hidden></a>
+        <a class="mail" data-link="phone" hidden></a>
+      </div>
+      <div class="bubble" aria-hidden="true"><span>Hi</span></div>
+      <div class="circles">
+        <a href="#/zepto" aria-label="Read the Profit+ case study"><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>
+        <a data-link="linkedin" aria-label="LinkedIn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a data-link="github" aria-label="GitHub" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a data-link="resume" aria-label="Resume" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <div class="foot">Hand-coded in one HTML file. No framework, no tracking.<small>MIT licensed · © 2026 <span data-name>Pravin Kumar Mahato</span></small></div>
+</div>
+
+<!-- =========================== CASE STUDY =========================== -->
+<div id="case" hidden>
+<div class="case">
+  <a class="back" href="#work"><svg class="i" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to work</a>
+
+  <header class="case-head">
+    <h1>Profit+</h1>
+    <p class="lede">Improving quick-commerce unit economics without slowing the delivery promise.</p>
+    <dl class="facts">
+      <div><dt>Format</dt><dd>Independent student case study</dd></div>
+      <div><dt>Scope</dt><dd>Research plan, PRD, prototypes, metrics</dd></div>
+      <div><dt>Ideas</dt><dd>Smart Bundles + Scheduled Delivery</dd></div>
+      <div><dt>Date</dt><dd>August 2026</dd></div>
+    </dl>
+    <p class="notice">Not an official Zepto product. Public facts are used as given in the source deck. Proposed features and their impact are hypotheses until validated.</p>
+  </header>
+
+  <section class="cs" id="problem">
+    <h2>Orders are fast. Each one still loses money.</h2>
+    <p class="lead">Scale makes small per-order gains matter. It also makes a bad trade-off expensive.</p>
+    <div class="body">
+      <div class="stats">
+        <div><b>640M</b><span>FY26 orders</span></div>
+        <div><b>₹22,624 Cr</b><span>FY26 revenue. Scale, not contribution.</span></div>
+        <div><b>48M</b><span>Annual transacting users</span></div>
+        <div><b>₹59.40</b><span>Q4 FY26 EBITDA loss per order</span></div>
+      </div>
+      <div class="stats small" style="border-top:0">
+        <div><b>1,139</b><span>Dark stores, 31 Mar 2026</span></div>
+        <div><b>2.33M</b><span>Orders a day, Q4 FY26 average</span></div>
+        <div><b>₹128</b><span>Cost per order, Q4 FY26</span></div>
+      </div>
+    </div>
+    <div class="body cols">
+      <div><h3>Every order carries four costs</h3>
+        <ul><li><b>Rider movement.</b> Payout and distance are paid per fulfilment.</li><li><b>Picking and packing.</b> Basket mix changes store movement and handling.</li><li><b>Packaging.</b> Bigger or mixed baskets can need different packs.</li><li><b>Refunds and support.</b> Accuracy and quality failures cost more later.</li></ul></div>
+      <div style="align-self:center"><p class="callout">A bigger basket is a lever, not the goal.<small>If the extra margin is smaller than the extra fulfilment cost, growing the basket makes the business worse.</small></p></div>
+    </div>
+  </section>
+
+  <section class="cs" id="framing">
+    <h2>From "improve profitability" to a problem a team can build</h2>
+    <div class="body frame">
+      <article><h3>Too broad</h3><p>"Zepto needs to improve profitability." Nothing here tells a team what to build.</p></article>
+      <article><h3>Buildable</h3><p>Small or incomplete orders are inefficient, but pushing bigger baskets risks speed and simplicity.</p></article>
+      <article class="win"><h3>How might we</h3><p>Improve unit economics by cutting controllable operating cost and raising revenue per order, without hurting fast delivery?</p></article>
+    </div>
+    <div class="body cols">
+      <div><h3>Product principles</h3>
+        <ul><li>Help people finish what they meant to buy. Don't manufacture demand.</li><li>Optimise contribution per order, not basket value alone.</li><li>Treat the delivery promise as a hard limit.</li></ul></div>
+      <div><h3>&nbsp;</h3>
+        <ul><li>Prefer relevance over recommendation volume.</li><li>Keep operational intelligence invisible to the customer.</li><li>Label hypotheses. Don't invent internal data.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="cs" id="journey">
+    <h2>The opportunity sits between the cart and checkout</h2>
+    <p class="lead">Once the cart has context, a suggestion is useful. Before checkout, it must still cost the customer nothing.</p>
+    <div class="body">
+      <ol class="journey">
+        <li><b>Intent</b><span>"I need milk"</span><em>Urgent</em></li>
+        <li><b>Search</b><span>Find the item</span><em>Fast</em></li>
+        <li><b>Cart</b><span>Milk added</span><em>Context</em></li>
+        <li class="crit"><b>Bundle</b><span>Relevant complements</span><em>Opportunity</em></li>
+        <li><b>Checkout</b><span>Decide now</span><em>Never block</em></li>
+        <li><b>Fulfil</b><span>Pick, pack, deliver</span><em>Guardrail</em></li>
+      </ol>
+      <p class="pill-note">Design rule: <span>helpful, dismissible, one tap.</span> Never a blocker.</p>
+    </div>
+  </section>
+
+  <section class="cs" id="research">
+    <h2>What public data already says, and what needs real users</h2>
+    <div class="body cols">
+      <div><h3>Public and observed</h3>
+        <ul><li>Public filings stress personalisation, retention and lower cost per order.</li><li>Public basket comparisons show a directional value gap between major players.</li><li>Reviews raise delivery reliability, refunds and support, availability and freshness.</li></ul>
+        <p style="margin-top:12px">These are signals, not prevalence estimates.</p></div>
+      <div><h3>Interview plan: 15–20 frequent users</h3>
+        <ul><li>Walk through the last order: urgency, basket size, why quick commerce.</li><li>Why did they stop adding items? Did they remember something after checkout?</li><li>Did they order again within 24–48 hours?</li><li>Test bundle relevance, trust and any feeling of being upsold.</li><li>Test willingness to trade delivery flexibility for value.</li></ul>
+        <p style="margin-top:12px">Output: a frequency × severity × business-impact matrix.</p></div>
+    </div>
+    <div class="body people">
+      <article><h3>Aarav, 24</h3><div class="who">Student, frequent user</div><p>Small urgent orders, price-sensitive. Wants speed and low effort.</p><p style="margin-top:10px"><span class="chip">High priority</span></p></article>
+      <article><h3>Neha, 29</h3><div class="who">Young professional</div><p>Planned essentials plus evening top-ups. Wants relevance and convenience.</p><p style="margin-top:10px"><span class="chip">High priority</span></p></article>
+      <article><h3>Rohan, 34</h3><div class="who">Household shopper</div><p>Larger planned baskets. Wants completeness and value.</p><p style="margin-top:10px"><span class="chip">Medium priority</span></p></article>
+    </div>
+    <p class="foot-note">Working personas. Assumptions to validate, not research findings.</p>
+    <div class="body tbl" style="margin-top:28px">
+      <table><thead><tr><th>Stakeholder</th><th>Cares about</th><th>Influence</th></tr></thead><tbody>
+        <tr><th>Customer</th><td>Value and trust</td><td>High</td></tr>
+        <tr><th>Picker</th><td>Pick speed and accuracy</td><td>High</td></tr>
+        <tr><th>Rider</th><td>Route density and delivery time</td><td>High</td></tr>
+        <tr><th>Ops / Finance</th><td>Contribution and cost</td><td>High</td></tr>
+        <tr><th>Category</th><td>Assortment and margin</td><td>Medium</td></tr>
+        <tr><th>Data / ML</th><td>Recommendation quality</td><td>Medium</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section class="cs" id="benchmark">
+    <h2>The whitespace is smarter demand, not faster delivery</h2>
+    <div class="body tbl">
+      <table><thead><tr><th></th><th>Zepto</th><th>Blinkit</th><th>Instamart</th></tr></thead><tbody>
+        <tr><th>Core strength</th><td>Speed, dense operations, personalisation potential</td><td>Scale, ecosystem, assortment</td><td>Ecosystem, basket expansion</td></tr>
+        <tr><th>Q4 scale signal</th><td>~2.33M orders a day; 1,139 stores</td><td>273.9M quarterly orders; 2,243 stores</td><td>112.6M quarterly orders; 1,143 stores</td></tr>
+        <tr><th>Basket metric*</th><td>~₹387 implied NRV per order</td><td>₹525 NAOV</td><td>~₹504 NOV per order</td></tr>
+        <tr><th>Whitespace</th><td>Shopping intelligence and demand shaping</td><td>Leverage scale and ecosystem</td><td>Planned shopping and operating leverage</td></tr>
+      </tbody></table>
+    </div>
+    <p class="foot-note">*Definitions differ across companies. Read these as directional, not as an apples-to-apples ranking.</p>
+  </section>
+
+  <section class="cs" id="priorities">
+    <h2>Five bets, ranked. Smart Bundles goes first.</h2>
+    <p class="lead">Rule: choose the smallest experiment that can prove incremental contribution per order while protecting delivery time.</p>
+    <div class="body tbl">
+      <table><thead><tr><th>Opportunity</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Decision</th></tr></thead><tbody>
+        <tr><th>Smart Bundles</th><td>High</td><td>High</td><td>Medium</td><td>Medium</td><td><span class="chip mvp">MVP</span></td></tr>
+        <tr><th>Scheduled Delivery</th><td>Med–High</td><td>High</td><td>Low–Med</td><td>High</td><td><span class="chip pilot">Pilot</span></td></tr>
+        <tr><th>Replenishment</th><td>Medium</td><td>High</td><td>Low</td><td>High</td><td><span class="chip p2">Phase 2</span></td></tr>
+        <tr><th>Operational engine</th><td>High</td><td>High</td><td>Low</td><td>High</td><td><span class="chip en">Enabler</span></td></tr>
+        <tr><th>Personalised pass</th><td>Medium</td><td>Medium</td><td>Low</td><td>High</td><td><span class="chip">Later</span></td></tr>
+      </tbody></table>
+    </div>
+    <p class="foot-note">Qualitative RICE-style scoring. Validate before treating it as final.</p>
+  </section>
+
+  <section class="cs" id="prototype">
+    <h2>Two flows you can try</h2>
+    <p class="lead">Tap around. The second phone reads its cart total from the first.</p>
+    <div class="body proto">
+      <div class="stage" id="stageA">
+        <div class="phone" id="phoneA" aria-label="Smart Bundles prototype"></div>
+        <p class="cap">Illustrative prices. Nothing here is real data.</p>
+        <button class="tiny-btn" data-reset type="button">Reset both</button>
+      </div>
+      <div class="stage peri" id="stageB">
+        <div class="phone" id="phoneB" aria-label="Scheduled Delivery prototype"></div>
+        <p class="cap" id="capB" aria-live="polite">Pick a slot. ASAP is always available.</p>
+        <button class="tiny-btn" data-reset type="button">Reset both</button>
+      </div>
+      <div class="rules">
+        <div>
+          <h3>Smart Bundles: rules I designed to</h3>
+          <ul>
+            <li>Never block checkout.</li>
+            <li>Three to four suggestions at most.</li>
+            <li>Say why each item is here, in plain words.</li>
+            <li>Show the extra price clearly.</li>
+            <li>Individual ADD, plus an optional Add all.</li>
+            <li>Respect dismissals.</li>
+            <li>No countdown timers or pressure.</li>
+          </ul>
+          <p class="flow">Cart context → Bundle → Add → Checkout</p>
+        </div>
+        <div>
+          <h3>Scheduled Delivery: the trade</h3>
+          <ul>
+            <li>The customer gives delivery flexibility and commits earlier.</li>
+            <li>They get a small saving and planned convenience.</li>
+            <li>ASAP stays available and is the default.</li>
+            <li>The incentive must stay smaller than verified fulfilment savings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="prd">
+    <h2>The PRD fits in one table</h2>
+    <div class="body tbl">
+      <table><tbody>
+        <tr><th>Problem</th><td>Users may not discover relevant complementary items.</td></tr>
+        <tr><th>Goal</th><td>Raise contribution per order without hurting conversion or speed.</td></tr>
+        <tr><th>Target</th><td>Frequent users with cart or order-history context.</td></tr>
+        <tr><th>Core action</th><td>Show 3–4 relevant products with one-tap add.</td></tr>
+        <tr><th>Inputs</th><td>Cart, history, context, availability, margin, pick complexity.</td></tr>
+        <tr><th>Output</th><td>Ranked recommendations.</td></tr>
+        <tr><th>Instrumentation</th><td>Exposure → click → add → purchase → fulfilment outcomes.</td></tr>
+        <tr><th>Requirements</th><td>No duplicates. In-stock only. Complexity threshold. Clear price. Optional Add all. Never block checkout.</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section class="cs" id="metrics">
+    <h2>Measure contribution first. Basket value is a diagnostic.</h2>
+    <div class="body grid2">
+      <div class="metric"><h3>North star</h3><p>Incremental contribution profit per fulfilment</p></div>
+      <div class="metric"><h3>Behaviour</h3><p>Exposure → click → add → purchase</p></div>
+      <div class="metric g"><h3>Guardrail</h3><p>Delivery promise stays stable</p><small>SLA, picking time</small></div>
+      <div class="metric g"><h3>Guardrail</h3><p>Checkout conversion holds</p><small>Abandonment, refunds, CSAT</small></div>
+    </div>
+    <div class="exp">
+      <article><h3>Experiment A: Smart Bundles</h3><p><b>Control</b> the current experience. <b>Treatment</b> Smart Bundles.</p><p><b>Primary</b> incremental contribution per order.</p><p><b>Guardrails</b> conversion, picking time, SLA, refunds.</p></article>
+      <article><h3>Experiment B: Scheduled Delivery</h3><p><b>Arms</b> ASAP control, scheduled with no incentive, scheduled with a small or larger incentive.</p><p><b>Primary</b> net saving per scheduled order.</p></article>
+    </div>
+    <p class="foot-note">Sample size and duration come from a power analysis. No arbitrary test length is claimed.</p>
+  </section>
+
+  <section class="cs" id="economics">
+    <h2>Launch check: does an added item pay for itself?</h2>
+    <p class="lead">The unit-economics model is a decision tool, not a forecast. Move the sliders or pick a scenario. The rupee values are made up for illustration.</p>
+    <div class="body calc">
+      <fieldset>
+        <legend>Per-order effect of the feature (₹)</legend>
+        <div class="presets" role="group" aria-label="Scenario">
+          <button type="button" data-p="cons" aria-pressed="false">Conservative</button>
+          <button type="button" data-p="base" aria-pressed="true">Base</button>
+          <button type="button" data-p="opt" aria-pressed="false">Optimistic</button>
+          <button type="button" data-p="fail" aria-pressed="false">Failure</button>
+        </div>
+        <div id="sliders"></div>
+      </fieldset>
+      <div class="result" aria-live="polite">
+        <div>Contribution per order</div>
+        <div class="big" id="calcOut">+₹5</div>
+        <b class="v" id="calcVerdict"></b>
+        <p id="calcWhy"></p>
+      </div>
+    </div>
+    <p class="foot-note">Sensitivity that matters most: the margin of the added items against the added fulfilment cost.</p>
+  </section>
+
+  <section class="cs" id="risks">
+    <h2>What could break the idea</h2>
+    <div class="body tbl">
+      <table><thead><tr><th>Risk</th><th>What goes wrong</th><th>Mitigation</th></tr></thead><tbody>
+        <tr><th>Perceived upselling</th><td>Trust damage</td><td>Explain relevance. Allow dismissal.</td></tr>
+        <tr><th>Picking time rises</th><td>Delivery time slips</td><td>Complexity score and basket cap.</td></tr>
+        <tr><th>Low relevance</th><td>Low adoption</td><td>Better signals and a feedback loop.</td></tr>
+        <tr><th>Discount destroys margin</th><td>Basket value up, profit down</td><td>Margin-aware incentives.</td></tr>
+        <tr><th>Stockout</th><td>Broken promise</td><td>Real-time availability.</td></tr>
+        <tr><th>Cannibalisation</th><td>No incremental value</td><td>Measure incremental units.</td></tr>
+        <tr><th>Dark-pattern perception</th><td>Trust and regulatory risk</td><td>Transparent, voluntary action.</td></tr>
+      </tbody></table>
+    </div>
+    <p class="body callout" style="max-width:34ch">Never ship an economic win that materially harms speed, trust or satisfaction.</p>
+  </section>
+
+  <section class="cs" id="roadmap">
+    <h2>Prove it small, then scale</h2>
+    <div class="body">
+      <ol class="phases">
+        <li><h3>Discovery</h3><div class="t">2 weeks</div><p>Interviews, reviews, data spec.</p><p><b>Gate</b>Validated problem</p></li>
+        <li><h3>MVP</h3><div class="t">3–5 weeks</div><p>Smart Bundle UI and ranking.</p><p><b>Gate</b>Positive contribution, guardrails hold</p></li>
+        <li><h3>Pilot</h3><div class="t">4–6 weeks</div><p>Scheduled slots in selected stores.</p><p><b>Gate</b>Positive net saving per order</p></li>
+        <li><h3>Optimise</h3><div class="t">4–6 weeks</div><p>Capacity and complexity tuning.</p><p><b>Gate</b>Better economics, stable delivery time</p></li>
+        <li><h3>Scale</h3><div class="t">Later</div><p>Replenishment and membership.</p><p><b>Gate</b>Higher lifetime value, fewer repeat small orders</p></li>
+      </ol>
+    </div>
+    <div class="body cols" style="margin-top:44px">
+      <div><h3>Launch playbook</h3><ul><li>In-app education or a contextual tooltip.</li><li>A transparent launch incentive.</li><li>Target high-frequency users first.</li><li>Monitor support and qualitative feedback.</li><li>Scale only after guardrails pass.</li></ul></div>
+      <div><h3>Dependencies</h3><ul><li>Recommendation and data science.</li><li>Real-time inventory.</li><li>Store-level operations data.</li><li>Analytics instrumentation.</li><li>Margin inputs and experimentation.</li><li>Operations partnership.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="cs" id="deck">
+    <h2>The full 20-slide deck</h2>
+    <p class="lead">Use the arrows, the thumbnails, or your left and right keys.</p>
+    <div class="body deck" id="deckBox" tabindex="0" aria-label="Slide viewer. Use left and right arrow keys.">
+      <div class="deck-main"><img id="deckImg" alt="" src=""></div>
+      <div class="deck-bar">
+        <strong id="deckTitle"></strong>
+        <span id="deckCount"></span>
+        <div class="arrows">
+          <button type="button" id="deckPrev" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" id="deckNext" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <section class="cs" id="open">
+    <h2>Still unproven</h2>
+    <div class="body cols">
+      <ul><li>The personas are working assumptions until the interviews happen.</li><li>The competitor basket metrics use different definitions.</li><li>Impact numbers are hypotheses. The launch check uses made-up values on purpose.</li></ul>
+      <ul><li>Test length comes from a power analysis, not a guess.</li><li>Scheduled Delivery needs backend support for batching before it promises any.</li></ul>
+    </div>
+  </section>
+
+  <section class="thesis">
+    <h2>Zepto doesn't need customers to buy more.</h2>
+    <p>It needs to help customers finish more of what they already meant to buy, while making every extra item make sense for the business and the store.</p>
+    <div class="two"><span>Smart Bundles: more value per order</span><span>Scheduled Delivery: less cost per order</span><span class="g">Guardrails: speed, trust, conversion, CSAT</span></div>
+  </section>
+</div>
+</div>
+</main>
+
+<script>
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  name:     "Pravin Kumar Mahato",
+  email:    "kumar02pravin@gmail.com",
+  phone:    "8434934649",     // digits only; shown as +91 84349 34649
+  linkedin: "",               // full URL (hidden until set)
+  github:   "https://github.com/piku020505",
+  resume:   ""                // URL or path to a PDF (hidden until set)
+};
+/* ==================================== */
+
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const fmt = n => (n<0?'−':'') + '₹' + Math.abs(n).toLocaleString('en-IN');
+
+/* ---- config → DOM ---- */
+$$('[data-name]').forEach(e => e.textContent = CONFIG.name);
+$$('.avatar').forEach(a => { const w = CONFIG.name.split(/\s+/).filter(Boolean); a.textContent = (w[0][0] + (w.length>1 ? w[w.length-1][0] : '')).toUpperCase(); });
+const linkMap = {
+  email:    CONFIG.email && 'mailto:' + CONFIG.email,
+  phone:    CONFIG.phone && 'tel:+91' + CONFIG.phone.replace(/\D/g,'').slice(-10),
+  linkedin: CONFIG.linkedin, github: CONFIG.github, resume: CONFIG.resume
+};
+let anyContact = false;
+$$('[data-link]').forEach(a => {
+  const url = linkMap[a.dataset.link];
+  if (!url) return;
+  a.href = url; a.hidden = false; anyContact = true;
+  if (a.dataset.link === 'email') a.textContent = CONFIG.email;
+  else if (a.dataset.link === 'phone') { const d = CONFIG.phone.replace(/\D/g,'').slice(-10); a.textContent = '+91 ' + d.slice(0,5) + ' ' + d.slice(5); }
+  else { a.target = '_blank'; a.rel = 'noopener'; }
+});
+if (CONFIG.resume) {
+  const cta = $('#navCta');
+  cta.href = CONFIG.resume; cta.target = '_blank'; cta.rel = 'noopener';
+  cta.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Resume</span>';
+}
+
+/* ---- router: #/ = home, #/zepto[/section] = case study ---- */
+function route(){
+  const h = location.hash || '#/';
+  const isCase = h.startsWith('#/zepto');
+  $('#home').hidden = isCase; $('#case').hidden = !isCase;
+  document.title = isCase ? 'Profit+ case study — ' + CONFIG.name : CONFIG.name + ' — Product & UX';
+  let target = null;
+  if (isCase) { const part = h.split('/')[2]; target = part && document.getElementById(part); }
+  else if (h.length > 1 && !h.startsWith('#/')) target = document.getElementById(h.slice(1));
+  if (target) target.scrollIntoView(); else window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+route();
+
+/* ---- Prototype A: Smart Bundles ---- */
+const BASE = [{n:'Milk 1L',p:64},{n:'Bread',p:42},{n:'Eggs · 6',p:58}];
+const BUNDLE = [
+  {id:'ban', n:'Bananas · 6',    why:'Pairs with your milk', p:52},
+  {id:'but', n:'Salted butter',  why:'Pairs with your bread', p:56},
+  {id:'jam', n:'Strawberry jam', why:'Pairs with your bread', p:79}
+];
+const A = { added:new Set(), dismissed:false };
+const B = { slot:'asap' };
+const SAVE = 15;
+const subtotal = () => BASE.reduce((s,i)=>s+i.p,0) + BUNDLE.filter(b=>A.added.has(b.id)).reduce((s,b)=>s+b.p,0);
+const extra    = () => BUNDLE.filter(b=>A.added.has(b.id)).reduce((s,b)=>s+b.p,0);
+
+function renderA(){
+  const allIn = BUNDLE.every(b=>A.added.has(b.id));
+  const remaining = BUNDLE.filter(b=>!A.added.has(b.id)).reduce((s,b)=>s+b.p,0);
+  $('#phoneA').innerHTML = `
+    <div class="ph-title">Your cart</div>
+    ${BASE.map(i=>`<div class="ph-row"><span>${i.n}</span><span class="pr">${fmt(i.p)}</span></div>`).join('')}
+    ${BUNDLE.filter(b=>A.added.has(b.id)).map(b=>`<div class="ph-row"><span>${b.n}<span class="why">From Smart Bundle</span></span><span class="pr">${fmt(b.p)}</span></div>`).join('')}
+    ${A.dismissed ? '' : `
+    <div class="ph-bundle" role="group" aria-label="Complete your breakfast">
+      <h4>Complete your breakfast</h4><div class="sm">Optional · pairs with your cart</div>
+      ${BUNDLE.map(b=>`<div class="ph-row"><span>${b.n}<span class="why">${b.why}</span></span>
+        <span class="rt"><span class="pr">${fmt(b.p)}</span><button class="ph-btn" type="button" data-add="${b.id}" aria-pressed="${A.added.has(b.id)}" aria-label="${A.added.has(b.id)?'Remove':'Add'} ${b.n}">${A.added.has(b.id)?'Added ✓':'ADD'}</button></span></div>`).join('')}
+      <div class="ph-actions"><button class="ph-link" type="button" data-dismiss>Not now</button>
+      ${allIn?'':`<button class="ph-link" type="button" data-all>Add all · ${fmt(remaining)}</button>`}</div>
+    </div>`}
+    <div class="ph-foot">
+      <div class="ph-sub"><span>Subtotal</span><b>${fmt(subtotal())}</b></div>
+      <div class="ph-inc">${extra()?`Includes ${fmt(extra())} from Smart Bundle`:''}</div>
+      <button class="ph-btn big" type="button" data-checkout>Checkout</button>
+    </div>`;
+  renderB();
+}
+$('#phoneA').addEventListener('click', e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  if (t.dataset.add){ A.added.has(t.dataset.add) ? A.added.delete(t.dataset.add) : A.added.add(t.dataset.add); }
+  else if (t.hasAttribute('data-all')) BUNDLE.forEach(b=>A.added.add(b.id));
+  else if (t.hasAttribute('data-dismiss')) A.dismissed = true;
+  else if (t.hasAttribute('data-checkout')){ $('#stageB').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  renderA();
+  const again = $(`#phoneA [data-add="${t.dataset.add}"]`) || $('#phoneA [data-checkout]'); if(again && t.dataset.add) again.focus();
+});
+$$('[data-reset]').forEach(b=>b.addEventListener('click', ()=>{ A.added.clear(); A.dismissed=false; B.slot='asap'; $('#capB').textContent='Pick a slot. ASAP is always available.'; renderA(); }));
+
+/* ---- Prototype B: Scheduled Delivery ---- */
+function renderB(){
+  const sub = subtotal(), saving = B.slot==='save' ? SAVE : 0, total = sub - saving;
+  const slots = [
+    {id:'asap', t:'ASAP',              d:'About 10 min · always available'},
+    {id:'save', t:'Schedule & Save',   d:'Tomorrow · 7–8 PM', s:`Save ${fmt(SAVE)}`},
+    {id:'sch',  t:'Schedule',          d:'Tomorrow · 9–10 PM'}
+  ];
+  $('#phoneB').innerHTML = `
+    <div class="ph-title">How fast do you need it?</div>
+    <div role="radiogroup" aria-label="Delivery option">
+    ${slots.map(s=>`<button class="slot" type="button" role="radio" data-slot="${s.id}" aria-checked="${B.slot===s.id}"><span class="dot"></span><span><b>${s.t}</b><small>${s.d}</small></span>${s.s?`<span class="save">${s.s}</span>`:''}</button>`).join('')}
+    </div>
+    <div class="ph-foot">
+      <div class="sumline"><span>Items</span><span>${fmt(sub)}</span></div>
+      <div class="sumline"><span>${B.slot==='asap'?'Delivery':'Slot'}</span><span>${B.slot==='asap'?'~10 min':'Tomorrow'}</span></div>
+      ${saving?`<div class="sumline"><span>Scheduled saving</span><span class="g">−${fmt(saving)}</span></div>`:''}
+      <div class="sumline tot"><span>Total</span><span>${fmt(total)}</span></div>
+      <button class="ph-btn big" type="button" data-place style="margin-top:.9em">${B.slot==='asap'?'Place order':'Place scheduled order'}</button>
+    </div>`;
+}
+$('#phoneB').addEventListener('click', e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  if (t.dataset.slot){ B.slot = t.dataset.slot; renderB(); $(`#phoneB [data-slot="${B.slot}"]`).focus();
+    $('#capB').textContent = B.slot==='save' ? `Saving ${fmt(SAVE)} only makes sense if scheduling saves the business more than that.` : B.slot==='sch' ? 'Scheduled with no incentive: a test arm for the experiment.' : 'ASAP stays the default and is always available.'; }
+  else if (t.hasAttribute('data-place')) $('#capB').textContent = 'Demo only. Nothing was ordered.';
+});
+renderA();
+
+/* ---- Launch check calculator ---- */
+const FIELDS = [
+  {k:'margin', l:'Incremental gross margin', s:'plus',  max:40},
+  {k:'fees',   l:'Fees / monetisation',      s:'plus',  max:15},
+  {k:'deliv',  l:'Delivery cost',            s:'minus', max:20},
+  {k:'pick',   l:'Picking / packing',        s:'minus', max:20},
+  {k:'pack',   l:'Packaging / payment',      s:'minus', max:10},
+  {k:'refund', l:'Refund / support',         s:'minus', max:12},
+  {k:'incent', l:'Incentive / discount',     s:'minus', max:20}
+];
+const PRESETS = {
+  cons:{margin:6, fees:0,deliv:1,pick:1,pack:1,refund:0,incent:0},
+  base:{margin:12,fees:1,deliv:3,pick:3,pack:1,refund:1,incent:0},
+  opt: {margin:20,fees:2,deliv:2,pick:2,pack:1,refund:1,incent:0},
+  fail:{margin:24,fees:0,deliv:8,pick:8,pack:3,refund:3,incent:8}
+};
+let vals = {...PRESETS.base};
+$('#sliders').innerHTML = FIELDS.map(f=>`
+  <div class="rng ${f.s}"><label for="r-${f.k}">${f.l}</label><output id="o-${f.k}"></output>
+  <input id="r-${f.k}" type="range" min="0" max="${f.max}" step="1"></div>`).join('');
+function calc(){
+  FIELDS.forEach(f=>{ $('#r-'+f.k).value = vals[f.k]; $('#o-'+f.k).textContent = fmt(vals[f.k]); });
+  const gain = vals.margin + vals.fees;
+  const cost = vals.deliv + vals.pick + vals.pack + vals.refund + vals.incent;
+  const c = gain - cost, out = $('#calcOut');
+  out.textContent = (c>0?'+':'') + fmt(c);
+  out.className = 'big ' + (c>0?'pos':'neg');
+  $('#calcVerdict').textContent = c>0 ? 'Launch candidate' : 'Do not launch';
+  $('#calcWhy').textContent = c>0
+    ? `Earns ${fmt(gain)} and costs ${fmt(cost)} to fulfil. Next: check that delivery time, conversion and refunds hold in the test.`
+    : `Earns ${fmt(gain)} but costs ${fmt(cost)} to fulfil. A bigger basket that loses money per order is not a win.`;
+}
+$('#sliders').addEventListener('input', e=>{
+  const id = e.target.id.replace('r-',''); vals[id] = +e.target.value;
+  $$('.presets button').forEach(b=>b.setAttribute('aria-pressed','false')); calc();
+});
+$$('.presets button').forEach(b=>b.addEventListener('click',()=>{
+  vals = {...PRESETS[b.dataset.p]};
+  $$('.presets button').forEach(x=>x.setAttribute('aria-pressed', x===b)); calc();
+}));
+calc();
+
+/* ---- Slide viewer ---- */
+const SLIDES = ['Cover','Executive summary','Business context','Problem definition','Research and evidence plan','Personas and stakeholders','User journey','Competitive benchmark','Opportunity map','Prioritisation','Profit+ product strategy','Smart Bundles','Smart Bundles UX','Scheduled Delivery','PRD: Smart Bundles MVP','Metrics and experimentation','Unit-economics model','Risks and mitigations','Go-to-market and roadmap','Final thesis'];
+const src = i => `assets/slides/${String(i+1).padStart(2,'0')}.jpg`;
+let cur = 0;
+$('#thumbs').innerHTML = SLIDES.map((t,i)=>`<button type="button" data-i="${i}" aria-label="Slide ${i+1}: ${t}"><img loading="lazy" alt="" src="${src(i)}"></button>`).join('');
+function show(i, scroll=true){
+  cur = (i + SLIDES.length) % SLIDES.length;
+  const img = $('#deckImg'); img.src = src(cur); img.alt = `Slide ${cur+1}: ${SLIDES[cur]}`;
+  $('#deckTitle').textContent = SLIDES[cur]; $('#deckCount').textContent = `${cur+1} / ${SLIDES.length}`;
+  $$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-current', j===cur));
+  if (scroll){ const b = $(`#thumbs button[data-i="${cur}"]`); b.parentElement.scrollTo({left:b.offsetLeft - b.parentElement.clientWidth/2 + b.clientWidth/2, behavior:'smooth'}); }
+}
+$('#deckPrev').onclick = ()=>show(cur-1); $('#deckNext').onclick = ()=>show(cur+1);
+$('#thumbs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) show(+b.dataset.i); });
+$('#deckBox').addEventListener('keydown', e=>{ if(e.key==='ArrowLeft'){show(cur-1);e.preventDefault()} if(e.key==='ArrowRight'){show(cur+1);e.preventDefault()} });
+show(0, false);
+</script>
+</body>
+</html>
