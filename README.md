@@ -16,7 +16,7 @@ Open `index.html`, find the `CONFIG` block near the bottom, and change it:
 const CONFIG = {
   name:     "Pravin Kumar Mahato",
   email:    "kumar02pravin@gmail.com",
-  phone:    "8434934649",
+  phone:    "",
   linkedin: "",   // add a full URL and the icon appears
   github:   "https://github.com/piku020505",
   resume:   ""    // add a URL or a path like "assets/resume.pdf"
