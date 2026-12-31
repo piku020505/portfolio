@@ -1,5 +1,7 @@
 # Pravin Kumar Mahato — Product & UX portfolio
 
+[![PROFIT? with a lemon as the O, beside a delivery bag holding one lemon](images/cover-2027.jpg)](https://piku020505.github.io/portfolio/#/zepto)
+
 A single-file portfolio site (no framework, no build step, no tracking).
 
 **Contents**
