@@ -1,7 +1,7 @@
 """Inline every asset into one self-contained HTML file (for hosts that allow only a single file)."""
 import base64, re, pathlib, sys
 root = pathlib.Path(__file__).parent
-html = (root / "index.html").read_text(encoding="utf-8")
+html = (root / "previous.html").read_text(encoding="utf-8")
 mime = {".jpg": "image/jpeg", ".svg": "image/svg+xml"}
 def uri(p): return f"data:{mime[p.suffix]};base64," + base64.b64encode(p.read_bytes()).decode()
 slides = [uri(root / f"assets/slides/{i:02d}.jpg") for i in range(1, 21)]

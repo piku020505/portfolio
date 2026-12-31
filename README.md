@@ -1,18 +1,19 @@
-# Pravin Kumar Mahato — Product & UX portfolio
+# Pravin Kumar Mahato: portfolio
 
-[![PROFIT? with a lemon as the O, beside a delivery bag holding one lemon](images/cover-2027.jpg)](https://piku020505.github.io/portfolio/profit/)
+[![PRAVIN, with a green wristband as the A and a snapped bank card as the I](images/home-2027.jpg)](https://piku020505.github.io/portfolio/)
 
-A single-file portfolio site (no framework, no build step, no tracking).
+Live: https://piku020505.github.io/portfolio/
 
 **Contents**
-- Home: hero, project rows, contact.
-- `#/zepto`: the Profit+ quick-commerce case study, with two clickable prototypes
-  (Smart Bundles, Scheduled Delivery), a unit-economics "launch check" calculator,
-  and a viewer for the full 20-slide deck.
-- Light and dark mode (follows the system), keyboard accessible, respects reduced motion.
+- `index.html`: home page with all 24 projects. Type a word and the letters turn into objects from the project covers.
+- `profit/`: the Profit+ quick-commerce case study.
+- `previous.html`: the earlier single-file portfolio, with the full Profit+ case, two clickable prototypes
+  (Smart Bundles, Scheduled Delivery), a unit-economics calculator and the 20-slide deck. Old `#/zepto` links still open it.
+
+Plain HTML, no framework, no tracking.
 
 ## Edit your details
-Open `index.html`, find the `CONFIG` block near the bottom, and change it:
+For the earlier version, open `previous.html`, find the `CONFIG` block near the bottom, and change it:
 
 ```js
 const CONFIG = {
