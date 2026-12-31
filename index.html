@@ -862,6 +862,7 @@ if (CONFIG.resume) {
 /* ---- router: #/ = home, #/zepto[/section] = case study ---- */
 function route(){
   const h = location.hash || '#/';
+  if (h === '#/zepto' || h === '#/zepto/') return location.replace('profit/');
   const isCase = h.startsWith('#/zepto');
   $('#home').hidden = isCase; $('#case').hidden = !isCase;
   document.title = isCase ? 'Profit+ case study — ' + CONFIG.name : CONFIG.name + ' — Product & UX';
